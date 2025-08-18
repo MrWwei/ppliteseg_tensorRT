@@ -50,8 +50,10 @@ private:
     bool is_contain_resize_op_ = false;
     
     // 预处理参数
-    std::vector<float> mean_ = {0.5, 0.5, 0.5};
-    std::vector<float> std_ = {0.5, 0.5, 0.5};
+    std::vector<float> mean_ = {0.485, 0.456, 0.406};
+    std::vector<float> std_ = {0.229, 0.224, 0.225};
+    // std::vector<float> mean_ = {0.5, 0.5, 0.5};
+    // std::vector<float> std_ = {0.5, 0.5, 0.5};
     int target_width_ = 1024;
     int target_height_ = 1024;
     uint8_t* src_device_data_ = nullptr;
@@ -95,9 +97,11 @@ private:
     } logger_;
 };
 
-float norm_std[3] = {0.5f, 0.5f, 0.5f};
-float norm_mean[3] = {0.5f, 0.5f, 0.5f};
-CUDAKernel::Norm normalize_ = CUDAKernel::Norm::mean_std(norm_mean, norm_std, 1/255.0f, CUDAKernel::ChannelType::None);
+// float norm_std[3] = {0.5, 0.5, 0.5};
+// float norm_mean[3] = {0.5, 0.5, 0.5};
+float norm_std[3] = {0.229, 0.224, 0.225};
+float norm_mean[3] = {0.485, 0.456, 0.406};
+CUDAKernel::Norm normalize_ = CUDAKernel::Norm::mean_std(norm_mean, norm_std, 1/255.0f, CUDAKernel::ChannelType::Invert);
 
 using namespace nvinfer1;
 

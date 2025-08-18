@@ -18,8 +18,8 @@ set(CUDA_TOOLKIT_ROOT_DIR "/usr/local/cuda")
 include_directories(${CUDA_TOOLKIT_ROOT_DIR}/include)
 link_directories(${CUDA_TOOLKIT_ROOT_DIR}/lib64)
 # opencv
-include_directories(${ThirdParty}/opencv-4.12.0/build/install/include/opencv4)
-link_directories(${ThirdParty}/opencv-4.12.0/build/install/lib)
+include_directories(${ThirdParty}/opencv-4.5.4/build/install/include/opencv4)
+link_directories(${ThirdParty}/opencv-4.5.4/build/install/lib)
 include_directories(${ThirdParty}/cryptopp-CRYPTOPP_8_7_0/install/include)
 # aes getkey
 add_library(aes_key SHARED IMPORTED)
