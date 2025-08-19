@@ -59,6 +59,9 @@
         "unordered_set": "cpp",
         "codecvt": "cpp",
         "bitset": "cpp",
-        "__nullptr": "cpp"
+        "__nullptr": "cpp",
+        "regex": "cpp",
+        "shared_mutex": "cpp",
+        "filesystem": "cpp"
     }
 }

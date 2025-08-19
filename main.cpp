@@ -11,7 +11,7 @@
 int main() {
     // 定义输入和输出文件夹路径
     std::string input_folder = "/home/ubuntu/wtwei/TrainData/road_seg/images";  // 输入图片文件夹
-    std::string output_folder = "output_results_resize"; // 输出结果文件夹
+    std::string output_folder = "output_results_ppseg"; // 输出结果文件夹
     
     // 创建输出文件夹（如果不存在）
     mkdir(output_folder.c_str(), 0755);
@@ -21,7 +21,7 @@ int main() {
     // 使用工厂函数创建PPSeg推理对象
     auto ppseg = CreatePureTRTPPSeg();
     PPSegInitParameters params;
-    params.model_path = "pidnet_resize.onnx"; // 替换为
+    params.model_path = "ppseg_model.onnx"; // 替换为
     params.image_size = 1024; // 替换为实际模型输入尺寸
     if (!ppseg->Init(params)) {
         std::cerr << "Failed to initialize the segmentation model." << std::endl;

@@ -4,6 +4,9 @@
 #include <memory>
 #include <vector>
 #include <string>
+#include "model_builder.h"
+// #include "preprocessor.h"
+// #include "postprocessor.h"
 
 struct SegmentationResult {
     std::vector<uint8_t> label_map;          // 分割标签图 1024x1024

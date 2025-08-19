@@ -40,6 +40,9 @@ include_directories(${CMAKE_SOURCE_DIR}/include)
 set(sdk_name road_seg_SDK_V1.0)
 add_library(${sdk_name} SHARED 
             src/trt_seg_model.cpp 
+            src/model_builder.cpp
+            src/preprocessor.cpp
+            src/postprocessor.cpp
             src/preprocess_kernel.cu 
             ${SRC_DIR})
 target_link_libraries(${sdk_name}
