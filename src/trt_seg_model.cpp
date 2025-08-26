@@ -416,14 +416,21 @@ bool PureTRTPPSegImpl::Predict(const std::vector<cv::Mat>& input_images,
     }
     
     // 预处理 - 假设第一个输入张量是图像数据
+    auto start_time = std::chrono::high_resolution_clock::now();
     if (!input_names_.empty()) {
         if (!preprocessor_->PreprocessCuda(input_images, static_cast<float*>(bindings_[0]))) {
             std::cerr << "Failed to preprocess images" << std::endl;
             return false;
         }
     }
-    
+    auto end_time = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double, std::milli> preprocess_duration = end_time - start_time;
+    std::cout << "Preprocessing time: " << preprocess_duration.count() << " ms" << std::endl;
+    start_time = std::chrono::high_resolution_clock::now();
     bool status = context_->executeV2(bindings_.data());
+    end_time = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double, std::milli> inference_duration = end_time - start_time;
+    std::cout << "Inference time: " << inference_duration.count() << " ms" << std::endl;
     if (!status) {
         std::cerr << "Failed to execute TensorRT inference" << std::endl;
         return false;

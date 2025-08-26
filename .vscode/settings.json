@@ -62,6 +62,7 @@
         "__nullptr": "cpp",
         "regex": "cpp",
         "shared_mutex": "cpp",
-        "filesystem": "cpp"
+        "filesystem": "cpp",
+        "future": "cpp"
     }
 }
